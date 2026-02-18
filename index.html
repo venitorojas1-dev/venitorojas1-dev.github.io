@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>just kidding </title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      color:pink;
+      text-align: center;
+
+      /* calm blue space gradient */
+      background: radial-gradient(circle at 80% 10%, #4fd8ff, transparent 35%),
+                  radial-gradient(circle at 20% 90%, #1e3cff, transparent 40%),
+                  linear-gradient(180deg, #020617, #020b2a 60%, #000814);
+      overflow: hidden;
+    }
+
+    /* soft stars */
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 40px 60px, rgba(255,255,255,.7), transparent),
+        radial-gradient(2px 2px at 200px 140px, rgba(255,255,255,.5), transparent),
+        radial-gradient(2px 2px at 320px 40px, rgba(255,255,255,.6), transparent);
+      background-size: 400px 300px;
+      opacity: 0.4;
+      animation: drift 40s linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-300px); }
+    }
+
+    /* glowing sun top-right */
+    .sun {
+      position: absolute;
+      top: -70px;
+      right: -60px;
+      width: 200px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #7dd3fc, #2563eb 70%);
+      box-shadow: 0 0 80px rgba(56,189,248,.6);
+      opacity: 0.9;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      padding: 40px 28px;
+      border-radius: 20px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      width: min(700px, 90vw);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(36px, 5vw, 58px);
+      letter-spacing: 2px;
+      color: #7dd3fc;
+      text-shadow: 0 0 20px rgba(125,211,252,.5);
+    }
+
+    p {
+      margin: 0 0 22px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #020617;
+      background: linear-gradient(90deg, #7dd3fc, #38bdf8);
+      box-shadow: 0 10px 25px rgba(56,189,248,.4);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px rgba(56,189,248,.9);
+    }
+
+    #msg {
+      margin-top: 16px;
+      color: #bae6fd;
+      min-height: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="sun"></div>
+
+  <div class="card">
+    <h1>hey :) </h1>
+    <p></p>
+
+    <button id="btn">Activate</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const msg = document.getElementById("msg");
+
+    const lines = [
+      
+      "got your ears ",
+    ];
+
+    btn.addEventListener("click", () => {
+      msg.textContent = lines[Math.floor(Math.random() * lines.length)];
+    });
+  </script>
+</body>
+</html>
